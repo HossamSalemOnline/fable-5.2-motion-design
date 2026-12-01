@@ -103,3 +103,11 @@ All 31 new media files (videos at the best quality under 40 MB, posters, the cou
 ## Rights
 
 All post text, prompts, PDFs and videos belong to their authors (@anstapnever, @seeconvm, @0xsoul, and the authors of each embedded post). This archive is for personal reference. Keep the repository **private** unless you have the author's permission to republish.
+
+## e06 · Riley Brown, v2 launch (captured 1 Dec 2026)
+| Source | Method |
+|---|---|
+| [Launch post](https://x.com/rileybrown/status/2126431351914233943), follow-ups [2126431353487204798](https://x.com/rileybrown/status/2126431353487204798), [2126528254211502485](https://x.com/rileybrown/status/2126528254211502485), linked posts [2125004515409571878](https://x.com/rileybrown/status/2125004515409571878) and [2126527809267134681](https://x.com/rileybrown/status/2126527809267134681) | Apify `xquik/x-tweet-scraper` |
+| 10 thread replies | Apify `apidojo/tweet-scraper` |
+| Video (3 min 23 s, 720p MP4 + poster) | Downloaded by GitHub Actions; speech-to-text pass (`tidytools/audio-transcriber`) found no speech |
+| [agentnativeinc/v2](https://github.com/agentnativeinc/v2) README and docs/decisions.md | git clone, read 1 Dec 2026 |

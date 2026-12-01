@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Introducing v2: GitHub for agentic video editing</title><meta name="robots" content="noindex"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"><style>
+:root{--bg:#0e0a09;--panel:#18110f;--panel2:#211715;--line:#33241f;--ink:#f3e7d3;--muted:#b6a48d;
+--accent:#e8613c;--accent2:#e9407a;--mustard:#e3a82b;--cream:#efe4cf;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#3a1712 0%,transparent 60%),var(--bg);
+color:var(--ink);font:17px/1.7 Inter,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--mustard);text-decoration:none}a:hover{text-decoration:underline}
+.nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:rgba(14,10,9,.78);border-bottom:1px solid var(--line)}
+.nav .in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:22px;padding:14px 22px;flex-wrap:wrap}
+.brand{font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:800;font-size:19px;color:var(--ink)}
+.brand b{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav a.l{color:var(--muted);font-size:15px;font-weight:500}.nav a.l.on,.nav a.l:hover{color:var(--ink);text-decoration:none}
+.nav .sp{flex:1}
+h1,h2,h3,h4{font-family:'Bricolage Grotesque',Inter,sans-serif;line-height:1.15;letter-spacing:-.015em}
+h1{font-size:clamp(34px,5vw,56px);margin:.2em 0 .4em}
+h2{font-size:30px;margin:2.2em 0 .6em;padding-top:.4em}
+h3{font-size:22px;margin:1.8em 0 .5em;color:var(--cream)}h4{font-size:18px;margin:1.6em 0 .4em;color:var(--mustard)}
+.grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{max-width:1180px;margin:auto;padding:0 22px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:56px;max-width:1180px;margin:auto;padding:40px 22px 100px}
+.doc{max-width:780px;min-width:0}
+.toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;border-left:1px solid var(--line);padding-left:18px}
+.toc b{display:block;color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.toc a{display:block;color:var(--muted);padding:4px 0;line-height:1.35}.toc a:hover{color:var(--ink);text-decoration:none}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.toc{display:none}}
+p,li,td{color:#eadcc6;overflow-wrap:anywhere}strong{color:var(--ink)}
+hr{border:0;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:48px 0}
+blockquote{margin:22px 0;padding:14px 20px;border-left:3px solid var(--accent);background:var(--panel);border-radius:0 12px 12px 0;color:var(--muted)}
+blockquote p{margin:.3em 0;color:#e2d3bd}
+code{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:.88em;background:var(--panel2);border:1px solid var(--line);padding:.1em .4em;border-radius:6px}
+pre{position:relative;background:#120d0c;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;overflow:auto;line-height:1.55}
+pre code{background:none;border:0;padding:0;font-size:13.5px;color:#f1e2cb;white-space:pre-wrap;word-break:break-word}
+.copy{position:absolute;top:10px;right:10px;font:600 12px Inter,sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;opacity:.85}
+.copy:hover{opacity:1;border-color:var(--accent)}
+table{width:100%;border-collapse:separate;border-spacing:0;margin:22px 0;font-size:15px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--panel2);color:var(--cream);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}tbody tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+img{max-width:100%;border-radius:12px}
+figure{margin:30px 0}figure img{display:block;margin:auto;border:1px solid var(--line)}
+figure.video video{display:block;width:100%;border-radius:var(--radius);border:1px solid var(--line);background:#000;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+figure.video.tall video{max-height:78vh;width:auto;max-width:100%;margin:auto}
+figcaption{text-align:center;font-size:14px;color:var(--muted);margin-top:10px}
+figcaption a{font-weight:600}
+.hero{position:relative;border-radius:28px;overflow:hidden;margin:36px 0 18px;border:1px solid var(--line)}
+.hero img{display:block;width:100%;border-radius:0}
+.hero-copy{padding:40px 0 10px;max-width:820px}
+.hero-copy p.lead{font-size:20px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:30px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.stat b{display:block;font:800 30px 'Bricolage Grotesque',Inter,sans-serif;color:var(--ink)}
+.stat span{color:var(--muted);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:26px 0 10px}
+.card{display:block;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:26px;color:var(--ink);transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent);text-decoration:none}
+.card .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.card h3{margin:.4em 0 .3em;color:var(--ink)}.card p{color:var(--muted);margin:0;font-size:15px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:22px}
+.gallery .g{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.gallery video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.gallery .g.tall video{aspect-ratio:4/5}
+.gallery .t{padding:12px 14px}.gallery .t b{display:block}.gallery .t span{font-size:13.5px;color:var(--muted)}
+.foot{border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;text-align:center;padding:30px 22px 50px}
+.pill{display:inline-block;font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin:0 6px 6px 0}
+
+.entry{display:grid;grid-template-columns:220px 1fr;gap:22px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:18px;color:var(--ink);margin-bottom:18px;transition:.2s}
+.entry:hover{border-color:var(--accent);text-decoration:none;transform:translateY(-2px)}
+.entry img{width:100%;height:150px;object-fit:cover;border-radius:14px}
+.entry.nocover{grid-template-columns:1fr}
+.entry .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.entry h3{margin:.3em 0 .4em;color:var(--ink)}.entry p{color:var(--muted);margin:.2em 0 .6em;font-size:15px}
+@media(max-width:700px){.entry{grid-template-columns:1fr}.entry img{height:180px}}
+.tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);margin:0 6px 6px 0}
+.hero-grad{border-radius:28px;border:1px solid var(--line);padding:56px 40px;margin:36px 0 10px;background:radial-gradient(600px 300px at 85% 20%,rgba(232,97,60,.35),transparent 70%),linear-gradient(180deg,var(--panel2),var(--panel))}
+</style></head><body>
+<nav class="nav"><div class="in"><a class="brand" href="index.html">Fable <b>5.2</b> Motion Archive</a><span class="sp"></span><a class="l" href="index.html" title="Home">Home</a><a class="l" href="e01.html" title="Motion Design with Fable 5.2: from zero to your first video in 10 minutes">E01</a><a class="l" href="e02.html" title="20 GitHub repos that turn Fable 5.2 into a video editing studio">E02</a><a class="l" href="e03.html" title="Embedded posts and full prompt packs (One Half, Capybara Onsen)">E03</a><a class="l" href="e04.html" title="Motion Design with Fable 5.2: From One Prompt to a Finished Film (Full Course)">E04</a><a class="l" href="e05.html" title="I haven&#x27;t opened After Effects in months, these 18 GitHub repos replaced it">E05</a><a class="l on" href="e06.html" title="Introducing v2: GitHub for agentic video editing">E06</a><a class="l" href="repos.html" title="All repos">All repos</a><a class="l" href="sources.html" title="Sources">Sources</a></div></nav>
+<div class="layout"><article class="doc"><h1 id="introducing-v2-github-for-agentic-video-editing">Introducing v2: GitHub for agentic video editing</h1>
+<ul>
+<li><strong>Author:</strong> Riley Brown (<a href="https://x.com/rileybrown">@rileybrown</a>), built with Shreyansh (<a href="https://x.com/shreyg258">@shreyg258</a>)</li>
+<li><strong>Posted:</strong> Fri 27 Nov 2026, 21:41 UTC</li>
+<li><strong>Source:</strong> <a href="https://x.com/rileybrown/status/2126431351914233943">https://x.com/rileybrown/status/2126431351914233943</a></li>
+<li><strong>Stats at capture (1 Dec 2026):</strong> 318,577 views · 3,907 likes · 264 reposts · 291 replies · 6,958 bookmarks</li>
+<li><strong>Captured via:</strong> Apify (<code>xquik/x-tweet-scraper</code> for the posts, <code>apidojo/tweet-scraper</code> for replies). The v2 repo was read directly from GitHub. All t.co links expanded.</li>
+</ul>
+<h2 id="attached-video">Attached video</h2>
+<figure class="video"><video controls playsinline preload="none" poster="media/e06-v2-launch-poster.jpg"><source src="media/e06-v2-launch.mp4" type="video/mp4"></video><figcaption>Video, 3 min 23 s, 16:9 · <a href="media/e06-v2-launch.mp4">MP4 (720p)</a> · silent screen demo, no voiceover (checked with a speech-to-text pass)</figcaption></figure>
+
+<h2 id="full-post-text-verbatim-links-expanded">Full post text (verbatim, links expanded)</h2>
+<p>Introducing @v2video, GitHub for agentic video editing. Free and open source.</p>
+<p>Within 18 months, the main video editor will be an agent: Claude Code, Codex, Antigravity.</p>
+<p>v2 stores every version of your video with the prompts, files and comments behind it, so your agents learn what you like and don't.</p>
+<p>Every video becomes a template. Make it public, and anyone can fork any version by pasting one prompt into their agent (works in Grokbot, dots and Duet VMs too).</p>
+<p>It's not an editor. It works with Tesseract, Hyperframes, Remotion and more.</p>
+<p>We've been using it internally for a month. All of our editing is now done by AI.</p>
+<p>CLI: <a href="https://github.com/agentnativeinc/v2">https://github.com/agentnativeinc/v2</a>
+Hosted free at <a href="http://v2.video">http://v2.video</a>
+Shout out @shreyg258 for building it with me.</p>
+<h2 id="rileys-follow-ups-in-the-thread">Riley's follow-ups in the thread</h2>
+<blockquote>
+<p><strong><a href="https://x.com/rileybrown/status/2126431353487204798">Reply 1</a>:</strong> I'm also open sourcing all my content from now on. Follow me on v2.
+↳ links to <a href="https://x.com/rileybrown/status/2125004515409571878">his earlier post</a> (23 Nov): "I'm open sourcing all my content on all platforms, follow along here: <a href="https://v2.video/riley&quot;">https://v2.video/riley"</a></p>
+<p><strong><a href="https://x.com/rileybrown/status/2126528254211502485">Reply 2</a></strong> → <a href="https://x.com/rileybrown/status/2126527809267134681">quote post</a> (28 Nov): "Oh by the way, next week we are adding teams and collaborations so you can share with only specific people and you'll be able to password protect your videos."</p>
+<p><strong><a href="https://x.com/rileybrown/status/2126458594279518455">To Louise de Sadeleer</a>:</strong> I use tella every single day btw. All my edits start with "i just filmed a vid on tella plz edit it like _____"</p>
+<p><strong><a href="https://x.com/rileybrown/status/2126453662675534121">To Matthew Berman</a></strong>, who suggested a collab with v2 and Scarlet: 100% scarlet is on my weekend list of things to test.</p>
+</blockquote>
+<h2 id="other-replies">Other replies</h2>
+<table>
+<thead>
+<tr>
+<th>Who</th>
+<th>Reply</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://x.com/bilawalsidhu/status/2126764975540654444">Bilawal Sidhu</a></td>
+<td>This looks extremely useful well done dude — it's so hard to back to NLE first editing!</td>
+</tr>
+<tr>
+<td><a href="https://x.com/_MaxBlade/status/2126472031348617328">Max Blade</a></td>
+<td>Riley this is such a great idea. Way to ship!! 🚢 Excited to stop telling my agent to make the motion design simpler and less titles</td>
+</tr>
+<tr>
+<td><a href="https://x.com/hackapreneur/status/2126999455912317036">Justin Wu</a></td>
+<td>This is dope</td>
+</tr>
+<tr>
+<td><a href="https://x.com/LouiseDSadeleer/status/2126438834397151712">Louise de Sadeleer</a></td>
+<td>Oh I like this</td>
+</tr>
+<tr>
+<td><a href="https://x.com/shreyg258/status/2126497271735050496">Shreyansh</a> (co-builder)</td>
+<td>🤩🤩🤩🤩</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="what-v2-actually-is-from-the-repo">What v2 actually is (from the repo)</h2>
+<p>Source: <a href="https://github.com/agentnativeinc/v2">github.com/agentnativeinc/v2</a> · <strong>MIT licence</strong> · Go CLI with an embedded web page · macOS and Linux · needs <code>git</code> and <code>ffmpeg</code> · last commit 30 Nov 2026.</p>
+<p>v2 saves every version of a video project. <strong>Code and text go through git; footage, music and renders go into v2's own content store.</strong> Any version comes back byte for byte. It's built for editing videos with a coding agent such as Claude Code or Codex:</p>
+<ul>
+<li><code>v2 init</code> teaches the agent to save a version after each edit, together with the prompt that asked for it.</li>
+<li><code>v2 diff</code> opens every version in the browser: watch one, compare two, and leave <strong>timed comments</strong> for the agent to fix ("Copy for Claude" turns them into the next prompt).</li>
+<li><code>v2 push</code> shares versions on <a href="https://v2.video">v2.video</a> with a private link.</li>
+</ul>
+<h3 id="install-verbatim">Install (verbatim)</h3>
+<pre><code class="language-sh">curl -fsSL https://v2.video/install.sh | sh
+</code></pre>
+<p>Releases are signed, and <code>v2 update</code> checks the signature before it replaces itself.</p>
+<h3 id="everyday-commands-verbatim">Everyday commands (verbatim)</h3>
+<pre><code class="language-sh">cd your-video-project   # or a new empty folder
+v2 init                 # set up the project and teach your agent to use v2
+claude                  # ask for edits as usual; the agent saves a version after each one
+v2 log                  # list versions, newest first
+v2 diff                 # watch, compare and comment in the browser
+v2 restore v3           # bring back version 3 exactly, saved as a new version
+v2 push                 # upload to v2.video and print a private link
+</code></pre>
+<p>Other commands from the design notes: <code>v2 import &lt;files&gt;</code> (brings footage into <code>assets/&lt;name&gt;</code>, refusing a clash unless you pass <code>--as &lt;name&gt;</code>) and <code>v2 save -m "&lt;what was asked&gt;" --change "0:04-0:09 &lt;what changed&gt;"</code> (the agent normally runs this itself).</p>
+<h3 id="how-it-works-in-brief-from-docsdecisionsmd">How it works, in brief (from <code>docs/decisions.md</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Two trackers</strong></td>
+<td>git tracks the "recipe" (code, cut lists, transcripts, prompts). Binaries live once each in <code>.v2/objects</code>, named by sha256; <code>assets.json</code> maps paths to hashes so git history knows which exact bytes belong to each version.</td>
+</tr>
+<tr>
+<td><strong>Zero-copy storage</strong></td>
+<td>Uses APFS clones on Mac and reflinks on Linux (btrfs, XFS), so a 2 GB clip costs 0 MB extra per version. ext4 and exFAT fall back to real copies.</td>
+</tr>
+<tr>
+<td><strong>Each save = a version</strong></td>
+<td>Tagged <code>vN</code>; <code>commit.json</code> stores the prompt, timed change notes, the assemble command, the ffmpeg version and the render path.</td>
+</tr>
+<tr>
+<td><strong>Timed changes</strong></td>
+<td><code>--change</code> lines are spans (<code>0:04-0:09</code>), moments (<code>0:12</code>) or cuts (<code>cut 0:03.4 3.4s</code>), so the browser can place each change on the timeline.</td>
+</tr>
+<tr>
+<td><strong>Restore never rewrites history</strong></td>
+<td>It refuses if anything is unsaved, verifies every byte by hash, then saves the result as a new version.</td>
+</tr>
+<tr>
+<td><strong>Generated assets are stored, not re-rendered</strong></td>
+<td>Output from Blender, ElevenLabs, FLUX or Suno isn't deterministic and costs money, so the bytes are kept.</td>
+</tr>
+<tr>
+<td><strong>Agent onboarding</strong></td>
+<td><code>v2 init</code> adds a section to <code>AGENTS.md</code> and an <code>@AGENTS.md</code> line to <code>CLAUDE.md</code>. In testing, a fresh Claude Code session imported, saved and restored without being told v2 existed.</td>
+</tr>
+<tr>
+<td><strong>No timeline schema</strong></td>
+<td>Works with whatever stack the agent uses (Remotion, HyperFrames, raw ffmpeg).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tested finding:</strong> with the stored renders deleted, every version of two real Remotion projects rebuilt <strong>byte for byte</strong> from recipe plus footage (13 s to 108 s each), on the machine that made them.</p>
+<h2 id="why-it-matters-for-this-hub">Why it matters for this hub</h2>
+<p>The repos in this hub generate video with an agent (Remotion, HyperFrames, Manim and more). v2 is the missing <strong>version control and review layer</strong> around them. Each prompt becomes a restorable version, you comment on a timeline instead of describing timestamps in chat, and good versions become forkable templates.</p>
+<p><strong>Quick start with this hub's tools:</strong>
+1. Install v2 (above), then <code>cd</code> into any Remotion or HyperFrames project and run <code>v2 init</code>.
+2. Ask your agent for edits as usual. It saves a version after each one.
+3. Run <code>v2 diff</code>, leave timed comments, click <strong>Copy for Claude</strong> and paste them back.
+4. <code>v2 push</code> when you want a shareable link.</p>
+<h2 id="links">Links</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLI repo</td>
+<td><a href="https://github.com/agentnativeinc/v2">https://github.com/agentnativeinc/v2</a></td>
+</tr>
+<tr>
+<td>Design decisions</td>
+<td><a href="https://github.com/agentnativeinc/v2/blob/main/docs/decisions.md">https://github.com/agentnativeinc/v2/blob/main/docs/decisions.md</a></td>
+</tr>
+<tr>
+<td>Hosted (free)</td>
+<td><a href="https://v2.video">https://v2.video</a></td>
+</tr>
+<tr>
+<td>Riley's open-sourced content</td>
+<td><a href="https://v2.video/riley">https://v2.video/riley</a></td>
+</tr>
+<tr>
+<td>v2 on X</td>
+<td><a href="https://x.com/v2video">https://x.com/v2video</a></td>
+</tr>
+</tbody>
+</table></article><aside class="toc"><b>On this page</b><a href="#attached-video">Attached video</a><a href="#full-post-text-verbatim-links-expanded">Full post text (verbatim, links expanded)</a><a href="#rileys-follow-ups-in-the-thread">Riley's follow-ups in the thread</a><a href="#other-replies">Other replies</a><a href="#what-v2-actually-is-from-the-repo">What v2 actually is (from the repo)</a><a href="#install-verbatim" style="padding-left:12px">Install (verbatim)</a><a href="#everyday-commands-verbatim" style="padding-left:12px">Everyday commands (verbatim)</a><a href="#how-it-works-in-brief-from-docsdecisionsmd" style="padding-left:12px">How it works, in brief (from docs/decisions.md)</a><a href="#why-it-matters-for-this-hub">Why it matters for this hub</a><a href="#links">Links</a></aside></div>
+<div class="foot">All archived content © its original authors. Captured from X for personal reference.</div>
+<script>
+document.querySelectorAll('pre').forEach(pre=>{const b=document.createElement('button');b.className='copy';b.textContent='Copy';
+b.onclick=()=>{navigator.clipboard.writeText(pre.innerText.replace(/^Copy\n?/,'')).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1400)})};pre.prepend(b)});
+</script></body></html>

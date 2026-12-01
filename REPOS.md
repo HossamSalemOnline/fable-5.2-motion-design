@@ -1,12 +1,13 @@
 # Every GitHub repo in the hub
 
-36 unique repositories, collected automatically from all 5 entries. Repos mentioned in more than one entry come first.
+37 unique repositories, collected automatically from all 6 entries. Repos mentioned in more than one entry come first.
 
 | Repository | Mentioned in |
 |---|---|
 | [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg) | [Post E05](content/05-post-18-repos-replaced-after-effects.md) · [Post E02](content/02-thread-20-github-repos-video-editing.md) |
 | [m-bain/whisperX](https://github.com/m-bain/whisperX) | [Post E05](content/05-post-18-repos-replaced-after-effects.md) · [Post E02](content/02-thread-20-github-repos-video-editing.md) |
 | [adefossez/demucs](https://github.com/adefossez/demucs) | [Post E02](content/02-thread-20-github-repos-video-editing.md) |
+| [agentnativeinc/v2](https://github.com/agentnativeinc/v2) | [Post E06](content/06-post-v2-github-for-agentic-video-editing.md) |
 | [alchaincyf/huashu-art-motion](https://github.com/alchaincyf/huashu-art-motion) | [Post E05](content/05-post-18-repos-replaced-after-effects.md) |
 | [Alchemist0823/three.quarks](https://github.com/Alchemist0823/three.quarks) | [Post E05](content/05-post-18-repos-replaced-after-effects.md) |
 | [alexgreensh/anidoodle](https://github.com/alexgreensh/anidoodle) | [Post E05](content/05-post-18-repos-replaced-after-effects.md) |

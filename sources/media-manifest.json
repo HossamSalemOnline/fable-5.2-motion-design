@@ -438,6 +438,20 @@
       "original": "https://pbs.twimg.com/amplify_video_thumb/2124485540909031424/img/Dkwr65Y668U3VhoG.jpg",
       "kind": "poster",
       "entry": "e05"
+    },
+    {
+      "path": "docs/media/e06-v2-launch.mp4",
+      "original": "https://video.twimg.com/amplify_video/2126420811028537344/vid/avc1/1280x720/_0ura6kGRrLSoFu4.mp4?tag=29",
+      "kind": "video",
+      "entry": "e06",
+      "title": "v2 launch demo",
+      "poster": "docs/media/e06-v2-launch-poster.jpg"
+    },
+    {
+      "path": "docs/media/e06-v2-launch-poster.jpg",
+      "original": "https://pbs.twimg.com/amplify_video_thumb/2126420811028537344/img/TULAUw5f0gJTuQWw.jpg",
+      "kind": "poster",
+      "entry": "e06"
     }
   ],
   "cdn_base": "https://raw.githack.com/HossamSalemOnline/fable-5.2-motion-design/main/",

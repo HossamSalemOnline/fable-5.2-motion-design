@@ -91,6 +91,25 @@
         "Open source",
         "After Effects alternative"
       ]
+    },
+    {
+      "id": "e06",
+      "file": "content/06-post-v2-github-for-agentic-video-editing.md",
+      "title": "Introducing v2: GitHub for agentic video editing",
+      "kind": "Post",
+      "author": "Riley Brown",
+      "handle": "rileybrown",
+      "date": "2026-11-27",
+      "source": "https://x.com/rileybrown/status/2126431351914233943",
+      "cover": "docs/media/e06-v2-launch-poster.jpg",
+      "summary": "Free, open-source version control for videos made by agents: every version with its prompt, timed comments in the browser, forkable templates. Works with Remotion and HyperFrames. Post, thread, 3-min demo video and the repo's design notes.",
+      "tags": [
+        "Version control",
+        "Agentic editing",
+        "Open source",
+        "Remotion",
+        "HyperFrames"
+      ]
     }
   ]
 }
