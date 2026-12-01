@@ -1,0 +1,307 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kandinsky ImageSR 2.0: an MIT-licensed image upscaler on Hugging Face</title><meta name="robots" content="noindex"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"><style>
+:root{--bg:#0e0a09;--panel:#18110f;--panel2:#211715;--line:#33241f;--ink:#f3e7d3;--muted:#b6a48d;
+--accent:#e8613c;--accent2:#e9407a;--mustard:#e3a82b;--cream:#efe4cf;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#3a1712 0%,transparent 60%),var(--bg);
+color:var(--ink);font:17px/1.7 Inter,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--mustard);text-decoration:none}a:hover{text-decoration:underline}
+.nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:rgba(14,10,9,.78);border-bottom:1px solid var(--line)}
+.nav .in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:22px;padding:14px 22px;flex-wrap:wrap}
+.brand{font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:800;font-size:19px;color:var(--ink)}
+.brand b{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav a.l{color:var(--muted);font-size:15px;font-weight:500}.nav a.l.on,.nav a.l:hover{color:var(--ink);text-decoration:none}
+.nav .sp{flex:1}
+h1,h2,h3,h4{font-family:'Bricolage Grotesque',Inter,sans-serif;line-height:1.15;letter-spacing:-.015em}
+h1{font-size:clamp(34px,5vw,56px);margin:.2em 0 .4em}
+h2{font-size:30px;margin:2.2em 0 .6em;padding-top:.4em}
+h3{font-size:22px;margin:1.8em 0 .5em;color:var(--cream)}h4{font-size:18px;margin:1.6em 0 .4em;color:var(--mustard)}
+.grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{max-width:1180px;margin:auto;padding:0 22px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:56px;max-width:1180px;margin:auto;padding:40px 22px 100px}
+.doc{max-width:780px;min-width:0}
+.toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:14px;border-left:1px solid var(--line);padding-left:18px}
+.toc b{display:block;color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.toc a{display:block;color:var(--muted);padding:4px 0;line-height:1.35}.toc a:hover{color:var(--ink);text-decoration:none}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.toc{display:none}}
+p,li,td{color:#eadcc6;overflow-wrap:anywhere}strong{color:var(--ink)}
+hr{border:0;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:48px 0}
+blockquote{margin:22px 0;padding:14px 20px;border-left:3px solid var(--accent);background:var(--panel);border-radius:0 12px 12px 0;color:var(--muted)}
+blockquote p{margin:.3em 0;color:#e2d3bd}
+code{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:.88em;background:var(--panel2);border:1px solid var(--line);padding:.1em .4em;border-radius:6px}
+pre{position:relative;background:#120d0c;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;overflow:auto;line-height:1.55}
+pre code{background:none;border:0;padding:0;font-size:13.5px;color:#f1e2cb;white-space:pre-wrap;word-break:break-word}
+.copy{position:absolute;top:10px;right:10px;font:600 12px Inter,sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;opacity:.85}
+.copy:hover{opacity:1;border-color:var(--accent)}
+table{width:100%;border-collapse:separate;border-spacing:0;margin:22px 0;font-size:15px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--panel2);color:var(--cream);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}tbody tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+img{max-width:100%;border-radius:12px}
+figure{margin:30px 0}figure img{display:block;margin:auto;border:1px solid var(--line)}
+figure.video video{display:block;width:100%;border-radius:var(--radius);border:1px solid var(--line);background:#000;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+figure.video.tall video{max-height:78vh;width:auto;max-width:100%;margin:auto}
+figcaption{text-align:center;font-size:14px;color:var(--muted);margin-top:10px}
+figcaption a{font-weight:600}
+.hero{position:relative;border-radius:28px;overflow:hidden;margin:36px 0 18px;border:1px solid var(--line)}
+.hero img{display:block;width:100%;border-radius:0}
+.hero-copy{padding:40px 0 10px;max-width:820px}
+.hero-copy p.lead{font-size:20px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:30px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.stat b{display:block;font:800 30px 'Bricolage Grotesque',Inter,sans-serif;color:var(--ink)}
+.stat span{color:var(--muted);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:26px 0 10px}
+.card{display:block;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:26px;color:var(--ink);transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent);text-decoration:none}
+.card .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.card h3{margin:.4em 0 .3em;color:var(--ink)}.card p{color:var(--muted);margin:0;font-size:15px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:22px}
+.gallery .g{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.gallery video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.gallery .g.tall video{aspect-ratio:4/5}
+.gallery .t{padding:12px 14px}.gallery .t b{display:block}.gallery .t span{font-size:13.5px;color:var(--muted)}
+.foot{border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;text-align:center;padding:30px 22px 50px}
+.pill{display:inline-block;font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin:0 6px 6px 0}
+
+.entry{display:grid;grid-template-columns:220px 1fr;gap:22px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:18px;color:var(--ink);margin-bottom:18px;transition:.2s}
+.entry:hover{border-color:var(--accent);text-decoration:none;transform:translateY(-2px)}
+.entry img{width:100%;height:150px;object-fit:cover;border-radius:14px}
+.entry.nocover{grid-template-columns:1fr}
+.entry .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.entry h3{margin:.3em 0 .4em;color:var(--ink)}.entry p{color:var(--muted);margin:.2em 0 .6em;font-size:15px}
+@media(max-width:700px){.entry{grid-template-columns:1fr}.entry img{height:180px}}
+.tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);margin:0 6px 6px 0}
+.hero-grad{border-radius:28px;border:1px solid var(--line);padding:56px 40px;margin:36px 0 10px;background:radial-gradient(600px 300px at 85% 20%,rgba(232,97,60,.35),transparent 70%),linear-gradient(180deg,var(--panel2),var(--panel))}
+</style></head><body>
+<nav class="nav"><div class="in"><a class="brand" href="index.html">Fable <b>5.2</b> Motion Archive</a><span class="sp"></span><a class="l" href="index.html" title="Home">Home</a><a class="l" href="e01.html" title="Motion Design with Fable 5.2: from zero to your first video in 10 minutes">E01</a><a class="l" href="e02.html" title="20 GitHub repos that turn Fable 5.2 into a video editing studio">E02</a><a class="l" href="e03.html" title="Embedded posts and full prompt packs (One Half, Capybara Onsen)">E03</a><a class="l" href="e04.html" title="Motion Design with Fable 5.2: From One Prompt to a Finished Film (Full Course)">E04</a><a class="l" href="e05.html" title="I haven&#x27;t opened After Effects in months, these 18 GitHub repos replaced it">E05</a><a class="l" href="e06.html" title="Introducing v2: GitHub for agentic video editing">E06</a><a class="l on" href="e07.html" title="Kandinsky ImageSR 2.0: an MIT-licensed image upscaler on Hugging Face">E07</a><a class="l" href="repos.html" title="All repos">All repos</a><a class="l" href="sources.html" title="Sources">Sources</a></div></nav>
+<div class="layout"><article class="doc"><h1 id="kandinsky-imagesr-20-an-mit-licensed-image-upscaler-on-hugging-face">Kandinsky ImageSR 2.0: an MIT-licensed image upscaler on Hugging Face</h1>
+<ul>
+<li><strong>Author:</strong> Victor M (<a href="https://x.com/victormustar">@victormustar</a>), Head of Product at Hugging Face</li>
+<li><strong>Posted:</strong> Sat 28 Nov 2026, 20:01 UTC</li>
+<li><strong>Source:</strong> <a href="https://x.com/victormustar/status/2126768426118992266">https://x.com/victormustar/status/2126768426118992266</a></li>
+<li><strong>Stats at capture (1 Dec 2026):</strong> 120,698 views · 1,953 likes · 126 reposts · 24 quotes · 47 replies · 2,287 bookmarks</li>
+<li><strong>Captured via:</strong> Apify (<code>xquik/x-tweet-scraper</code> for the post, <code>apidojo/tweet-scraper</code> for replies). Model card and demo files read from the Hugging Face API. All t.co links expanded.</li>
+</ul>
+<h2 id="attached-video">Attached video</h2>
+<figure class="video"><video controls playsinline preload="none" poster="media/e07-ksr-demo-poster.jpg"><source src="media/e07-ksr-demo.mp4" type="video/mp4"></video><figcaption>Video, 40 s, 1080×1080 (1:1), full resolution so the upscaling detail is visible · <a href="media/e07-ksr-demo.mp4">MP4</a></figcaption></figure>
+
+<h2 id="full-post-text-verbatim-links-expanded">Full post text (verbatim, links expanded)</h2>
+<p>One of the best image upscaler I've tried (generated pixels fit the originals so well) but this time it's MIT licensed and available on Hugging Face 🤯</p>
+<h2 id="victors-follow-ups">Victor's follow-ups</h2>
+<blockquote>
+<p><strong><a href="https://x.com/victormustar/status/2126768559124877477">Reply</a>:</strong> try it here (or ask your agent to by passing the URL) <a href="https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo">https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo</a></p>
+<p><strong><a href="https://x.com/victormustar/status/2126777133615718529">To Louis Maddox</a></strong>, who asked "Ooh how's it on text...": it's good 👌</p>
+</blockquote>
+<h2 id="other-replies">Other replies</h2>
+<table>
+<thead>
+<tr>
+<th>Who</th>
+<th>Reply</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://x.com/sin_management/status/2126835656383152541">Negative Disorder</a></td>
+<td>Damn !! ..so good ! Usually the problem with upscalers is that they fabricate shit too much , and change the original. This is so damn good.</td>
+</tr>
+<tr>
+<td><a href="https://x.com/OrganicGPT/status/2126786638374383697">Behnam</a></td>
+<td>Anything like this for video? <em>(Yes: see Kandinsky 6.0 Video Super-Resolution below.)</em></td>
+</tr>
+<tr>
+<td><a href="https://x.com/jasonkneen/status/2126818055246217658">Jason Kneen</a></td>
+<td>Holy crap! amazing</td>
+</tr>
+<tr>
+<td><a href="https://x.com/Ivaiill/status/2126810431377310163">Ivail</a></td>
+<td>I have it, and it is good one</td>
+</tr>
+<tr>
+<td><a href="https://x.com/graycode007/status/2127031151042977950">Turbo Monkey</a></td>
+<td>you can do all this on replicate. its cheap too</td>
+</tr>
+<tr>
+<td><a href="https://x.com/Pneumatic_Yote/status/2126810609387995302">Yote</a></td>
+<td>Somehow, Kandinsky returned. I remember when it was RuDall-E.</td>
+</tr>
+<tr>
+<td><a href="https://x.com/JoshuaPWilson/status/2127192183363211285">Joshua Wilson</a></td>
+<td>Photo of the Drawing Room at my house just outside of Clonmel, Ireland from the 1800s. Before and after. Cleaned up just a little bit. Marlfield House was burned during the troubles of the 1920s, restored, but not to the quality when it was originally built in 1785. I tried two <em>(7 images below)</em></td>
+</tr>
+</tbody>
+</table>
+<details><summary>Joshua Wilson's before/after images (7)</summary>
+
+<p>
+<img src="media/e07-reply-jw-1.jpg" width="240"> <img src="media/e07-reply-jw-2.jpg" width="240"> <img src="media/e07-reply-jw-3.jpg" width="240"> <img src="media/e07-reply-jw-4.jpg" width="240"> <img src="media/e07-reply-jw-5.jpg" width="240"> <img src="media/e07-reply-jw-6.jpg" width="240"> <img src="media/e07-reply-jw-7.jpg" width="240">
+</p>
+</details>
+
+<hr />
+<h2 id="the-model-kandinsky-imagesr-20">The model: Kandinsky ImageSR 2.0</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Made by</strong></td>
+<td><a href="https://kandinskylab.ai/">Kandinsky Lab</a></td>
+</tr>
+<tr>
+<td><strong>What it does</strong></td>
+<td>One-step image enhancement at native resolution (<strong>×1</strong>) and super-resolution at <strong>×2</strong> and <strong>×4</strong></td>
+</tr>
+<tr>
+<td><strong>Licence</strong></td>
+<td><strong>MIT</strong> for the transformer and pipeline. The bundled VAE comes from FLUX.1-schnell (Apache-2.0). Commercial use is allowed.</td>
+</tr>
+<tr>
+<td><strong>Released</strong></td>
+<td>24 Nov 2026 on Hugging Face (564 likes at capture)</td>
+</tr>
+<tr>
+<td><strong>Size</strong></td>
+<td>BF16 transformer, 7.39 GiB on disk</td>
+</tr>
+<tr>
+<td><strong>Links</strong></td>
+<td><a href="https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0">Model</a> · <a href="https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo">Demo Space</a> · <a href="https://github.com/kandinskylab/kandinsky-image-sr">GitHub</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="demo-examples-from-the-official-space">Demo examples (from the official Space)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Input (bicubic upscale)</th>
+<th style="text-align: center;">Kandinsky ImageSR 2.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img src="media/e07-ksr-manhattan-bicubic.png" width="320"></td>
+<td style="text-align: center;"><img src="media/e07-ksr-manhattan-result.png" width="320"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><img src="media/e07-ksr-apple-bicubic.png" width="320"></td>
+<td style="text-align: center;"><img src="media/e07-ksr-apple-result.png" width="320"></td>
+</tr>
+</tbody>
+</table>
+<p><sub>Manhattan, 1932 and apple blossoms. Credits are in the Space's <a href="https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo/blob/main/assets/examples/credits.md">credits file</a>.</sub></p>
+<h3 id="four-ways-to-run-it">Four ways to run it</h3>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Best for</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Browser demo</strong></td>
+<td>Trying it now, no setup</td>
+<td><a href="https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo">Open the Space</a>, or give the URL to your agent, as Victor suggests</td>
+</tr>
+<tr>
+<td><strong>ComfyUI</strong></td>
+<td>Node workflows</td>
+<td>Search <strong>Kandinsky ImageSR 2.0</strong> in ComfyUI Manager, or run <code>comfy node registry-install kandinsky-imagesr</code>, then load the example workflow from the <a href="https://github.com/kandinskylab/kandinsky-image-sr/tree/main/comfyui">ComfyUI guide</a></td>
+</tr>
+<tr>
+<td><strong>Python (diffusers)</strong></td>
+<td>Scripts and agent pipelines</td>
+<td>Code below</td>
+</tr>
+<tr>
+<td><strong>Smaller GPUs</strong></td>
+<td>Less VRAM</td>
+<td><a href="https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0-GGUF">GGUF Q8_0</a> (14,098 downloads) or <a href="https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0-INT8-ConvRot">INT8 ConvRot</a> for ComfyUI</td>
+</tr>
+</tbody>
+</table>
+<h3 id="python-inference-verbatim-from-the-model-card">Python inference (verbatim from the model card)</h3>
+<p>Install PyTorch for your CUDA version, then:</p>
+<pre><code class="language-bash">pip install &quot;kandinsky-image-sr @ https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0-GGUF/resolve/main/python/kandinsky_image_sr-1.1.1-py3-none-any.whl&quot;
+</code></pre>
+<pre><code class="language-python">import torch
+from kandinsky_image_sr import KandinskyImageSRPipeline
+
+pipe = KandinskyImageSRPipeline.from_pretrained(
+    &quot;kandinskylab/Kandinsky-ImageSR-2.0&quot;,
+    dtype=torch.bfloat16,
+).to(&quot;cuda&quot;)
+image = pipe(&quot;input.png&quot;, upscale_factor=1, creativity=4).images[0]
+image.save(&quot;output.png&quot;)
+</code></pre>
+<p><strong>Creativity</strong> runs from 0 to 8 at each scale; 4 is the default. Lower stays closer to the original, higher invents more detail.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Scale</th>
+<th style="text-align: right;">Default <code>t</code></th>
+<th style="text-align: right;">Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">×1</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.005–0.118</td>
+</tr>
+<tr>
+<td style="text-align: right;">×2</td>
+<td style="text-align: right;">0.15</td>
+<td style="text-align: right;">0.07–0.30</td>
+</tr>
+<tr>
+<td style="text-align: right;">×4</td>
+<td style="text-align: right;">0.244</td>
+<td style="text-align: right;">0.17–0.38</td>
+</tr>
+</tbody>
+</table>
+<h3 id="speed-on-an-h100-10241024-input">Speed on an H100 (1024×1024 input)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Scale</th>
+<th style="text-align: right;">Eager</th>
+<th style="text-align: right;">Compiled</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">×1</td>
+<td style="text-align: right;">0.327 s</td>
+<td style="text-align: right;">0.172 s</td>
+</tr>
+<tr>
+<td style="text-align: right;">×2</td>
+<td style="text-align: right;">2.86 s</td>
+<td style="text-align: right;">1.46 s</td>
+</tr>
+<tr>
+<td style="text-align: right;">×4</td>
+<td style="text-align: right;">7.96 s</td>
+<td style="text-align: right;">4.04 s</td>
+</tr>
+</tbody>
+</table>
+<p>Compiled ×4 peaked at 9.35 GiB VRAM. 2048² → 8192² (×4) took 19.56 s on one H100 and 11.88 s on two.</p>
+<h3 id="for-video-kandinsky-60-video-super-resolution">For video: Kandinsky 6.0 Video Super-Resolution</h3>
+<p>Same lab, for upscaling video: <a href="https://huggingface.co/spaces/kandinskylab/Kandinsky-6.0-VSR-Demo">Demo</a> · <a href="https://huggingface.co/kandinskylab/Kandinsky-6.0-VSR-2.0-distilled2steps-Diffusers">Model</a> · <a href="https://github.com/kandinskylab/kandinsky-video-sr">GitHub</a></p>
+<h2 id="where-it-fits-in-this-hub">Where it fits in this hub</h2>
+<p>Use it as the <strong>finishing pass</strong> on stills before they go into a motion pipeline: upscale AI-generated frames, logos or reference images to ×2 or ×4 before animating, or clean up old photos at ×1. Because it's MIT-licensed, the output is safe for client work. For whole clips, use the video model above.</p></article><aside class="toc"><b>On this page</b><a href="#attached-video">Attached video</a><a href="#full-post-text-verbatim-links-expanded">Full post text (verbatim, links expanded)</a><a href="#victors-follow-ups">Victor's follow-ups</a><a href="#other-replies">Other replies</a><a href="#the-model-kandinsky-imagesr-20">The model: Kandinsky ImageSR 2.0</a><a href="#demo-examples-from-the-official-space" style="padding-left:12px">Demo examples (from the official Space)</a><a href="#four-ways-to-run-it" style="padding-left:12px">Four ways to run it</a><a href="#python-inference-verbatim-from-the-model-card" style="padding-left:12px">Python inference (verbatim from the model card)</a><a href="#speed-on-an-h100-10241024-input" style="padding-left:12px">Speed on an H100 (1024×1024 input)</a><a href="#for-video-kandinsky-60-video-super-resolution" style="padding-left:12px">For video: Kandinsky 6.0 Video Super-Resolution</a><a href="#where-it-fits-in-this-hub">Where it fits in this hub</a></aside></div>
+<div class="foot">All archived content © its original authors. Captured from X for personal reference.</div>
+<script>
+document.querySelectorAll('pre').forEach(pre=>{const b=document.createElement('button');b.className='copy';b.textContent='Copy';
+b.onclick=()=>{navigator.clipboard.writeText(pre.innerText.replace(/^Copy\n?/,'')).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1400)})};pre.prepend(b)});
+</script></body></html>

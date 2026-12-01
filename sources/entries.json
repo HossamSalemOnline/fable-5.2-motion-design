@@ -110,6 +110,25 @@
         "Remotion",
         "HyperFrames"
       ]
+    },
+    {
+      "id": "e07",
+      "file": "content/07-post-kandinsky-imagesr-2-upscaler.md",
+      "title": "Kandinsky ImageSR 2.0: an MIT-licensed image upscaler on Hugging Face",
+      "kind": "Post",
+      "author": "Victor M",
+      "handle": "victormustar",
+      "date": "2026-11-28",
+      "source": "https://x.com/victormustar/status/2126768426118992266",
+      "cover": "docs/media/e07-ksr-demo-poster.jpg",
+      "summary": "One-step ×1 enhancement and ×2/×4 upscaling that stays faithful to the original. MIT licence, free demo, ComfyUI node and Python code, with before/after examples and H100 speeds.",
+      "tags": [
+        "Upscaling",
+        "Image",
+        "Open source",
+        "Hugging Face",
+        "ComfyUI"
+      ]
     }
   ]
 }

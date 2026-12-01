@@ -111,3 +111,11 @@ All post text, prompts, PDFs and videos belong to their authors (@anstapnever, @
 | 10 thread replies | Apify `apidojo/tweet-scraper` |
 | Video (3 min 23 s, 720p MP4 + poster) | Downloaded by GitHub Actions; speech-to-text pass (`tidytools/audio-transcriber`) found no speech |
 | [agentnativeinc/v2](https://github.com/agentnativeinc/v2) README and docs/decisions.md | git clone, read 1 Dec 2026 |
+
+## e07 · Victor M, Kandinsky ImageSR 2.0 (captured 1 Dec 2026)
+| Source | Method |
+|---|---|
+| [Post](https://x.com/victormustar/status/2126768426118992266) | Apify `xquik/x-tweet-scraper` |
+| 10 thread replies, including 7 reply images | Apify `apidojo/tweet-scraper` |
+| Video (40 s, 1080×1080 MP4 + poster) and 4 demo example images | Downloaded by GitHub Actions |
+| [Model card](https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0), [demo Space](https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo), model variants | Hugging Face API |

@@ -452,6 +452,86 @@
       "original": "https://pbs.twimg.com/amplify_video_thumb/2126420811028537344/img/TULAUw5f0gJTuQWw.jpg",
       "kind": "poster",
       "entry": "e06"
+    },
+    {
+      "path": "docs/media/e07-ksr-demo.mp4",
+      "original": "https://video.twimg.com/amplify_video/2126768324344152064/vid/avc1/1080x1080/JC9dmZdF2FeJ11Hs.mp4?tag=29",
+      "kind": "video",
+      "entry": "e07",
+      "title": "Kandinsky ImageSR 2.0 demo",
+      "poster": "docs/media/e07-ksr-demo-poster.jpg"
+    },
+    {
+      "path": "docs/media/e07-ksr-demo-poster.jpg",
+      "original": "https://pbs.twimg.com/amplify_video_thumb/2126768324344152064/img/M9jwb10z16ro0f2G.jpg",
+      "kind": "poster",
+      "entry": "e07"
+    },
+    {
+      "path": "docs/media/e07-ksr-manhattan-bicubic.png",
+      "original": "https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo/resolve/main/assets/examples/manhattan-1932-bicubic.png",
+      "kind": "image",
+      "entry": "e07"
+    },
+    {
+      "path": "docs/media/e07-ksr-manhattan-result.png",
+      "original": "https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo/resolve/main/assets/examples/manhattan-1932-result.png",
+      "kind": "image",
+      "entry": "e07"
+    },
+    {
+      "path": "docs/media/e07-ksr-apple-bicubic.png",
+      "original": "https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo/resolve/main/assets/examples/apple-blossoms-bicubic.png",
+      "kind": "image",
+      "entry": "e07"
+    },
+    {
+      "path": "docs/media/e07-ksr-apple-result.png",
+      "original": "https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo/resolve/main/assets/examples/apple-blossoms-result.png",
+      "kind": "image",
+      "entry": "e07"
+    },
+    {
+      "path": "docs/media/e07-reply-jw-1.jpg",
+      "original": "https://pbs.twimg.com/media/HYVN_IuaAAAMycM.jpg?name=large",
+      "kind": "image",
+      "entry": "e07"
+    },
+    {
+      "path": "docs/media/e07-reply-jw-2.jpg",
+      "original": "https://pbs.twimg.com/media/HYVN_y_b0AAppPB.jpg?name=large",
+      "kind": "image",
+      "entry": "e07"
+    },
+    {
+      "path": "docs/media/e07-reply-jw-3.jpg",
+      "original": "https://pbs.twimg.com/media/HYVOAURbAAEpoA_.jpg?name=large",
+      "kind": "image",
+      "entry": "e07"
+    },
+    {
+      "path": "docs/media/e07-reply-jw-4.jpg",
+      "original": "https://pbs.twimg.com/media/HYVOAkPbwAA-WA7.jpg?name=large",
+      "kind": "image",
+      "entry": "e07"
+    },
+    {
+      "path": "docs/media/e07-reply-jw-5.jpg",
+      "original": "https://pbs.twimg.com/media/HYVOAydawAEBS7m.jpg?name=large",
+      "kind": "image",
+      "entry": "e07"
+    },
+    {
+      "path": "docs/media/e07-reply-jw-6.jpg",
+      "original": "https://pbs.twimg.com/media/HYVOA9nbsAAUVFh.jpg?name=large",
+      "kind": "image",
+      "entry": "e07"
+    },
+    {
+      "path": "docs/media/e07-reply-jw-7.jpg",
+      "original": "https://pbs.twimg.com/media/HYVOBJ7bwAAIOQO.jpg?name=large",
+      "kind": "image",
+      "entry": "e07"
     }
   ],
   "cdn_base": "https://raw.githack.com/HossamSalemOnline/fable-5.2-motion-design/main/",

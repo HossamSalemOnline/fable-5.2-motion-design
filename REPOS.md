@@ -1,6 +1,6 @@
 # Every GitHub repo in the hub
 
-37 unique repositories, collected automatically from all 6 entries. Repos mentioned in more than one entry come first.
+39 unique repositories, collected automatically from all 7 entries. Repos mentioned in more than one entry come first.
 
 | Repository | Mentioned in |
 |---|---|
@@ -18,6 +18,8 @@
 | [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills) | [Post E05](content/05-post-18-repos-replaced-after-effects.md) |
 | [facebookresearch/sam2](https://github.com/facebookresearch/sam2) | [Post E02](content/02-thread-20-github-repos-video-editing.md) |
 | [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | [Article E04](content/04-article-seeco-motion-design-full-course.md) |
+| [kandinskylab/kandinsky-image-sr](https://github.com/kandinskylab/kandinsky-image-sr) | [Post E07](content/07-post-kandinsky-imagesr-2-upscaler.md) |
+| [kandinskylab/kandinsky-video-sr](https://github.com/kandinskylab/kandinsky-video-sr) | [Post E07](content/07-post-kandinsky-imagesr-2-upscaler.md) |
 | [Leonxlnx/cinetic](https://github.com/Leonxlnx/cinetic) | [Post E05](content/05-post-18-repos-replaced-after-effects.md) |
 | [librosa/librosa](https://github.com/librosa/librosa) | [Post E05](content/05-post-18-repos-replaced-after-effects.md) |
 | [LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill) | [Post E05](content/05-post-18-repos-replaced-after-effects.md) |
