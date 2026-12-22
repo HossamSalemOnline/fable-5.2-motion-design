@@ -10,3 +10,7 @@ Send Claude the X link and say "add this to the Fable repo". Claude does the res
 6. **Push.** The workflow downloads the media, switches links to local copies and rebuilds the README, REPOS.md and the website.
 
 Rules: wording stays verbatim; no media is left only on X; every new repo shows up in REPOS.md automatically.
+
+## Adding GitHub repos
+
+Say "save these repos to the Fable hub". Claude clones each repo, copies its README word for word plus the skills, prompts and docs it gives away into `repo-archive/<repo>/` (original paths kept, licence included), then writes one entry in `content/` with owner, stars, licence and install line for each repo. Files a licence does not let us republish stay as links.

@@ -212,8 +212,10 @@ def collect_repos():
     for e in ENTRIES:
         text = (ROOT / e["file"]).read_text()
         for owner, name in GH.findall(text):
-            name = name.rstrip(".")
+            name = name.rstrip(".").removesuffix(".git")
             key = f"{owner}/{name}".lower()
+            if key == f"{HUB['hub']['owner']}/{HUB['hub']['repo']}".lower():
+                continue  # links to this hub itself are not "repos in the hub"
             r = repos.setdefault(key, {"full": f"{owner}/{name}", "entries": []})
             if e["id"] not in r["entries"]:
                 r["entries"].append(e["id"])

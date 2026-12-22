@@ -129,6 +129,25 @@
         "Hugging Face",
         "ComfyUI"
       ]
+    },
+    {
+      "id": "e08",
+      "file": "content/08-repos-rising-code-motion-22-dec.md",
+      "title": "Five rising code motion repos: cinetic, transitions.dev, ai-motion-studio, zerochrome, walk-in-skill",
+      "kind": "Repo pack",
+      "author": "Hossam Salem",
+      "handle": "hossammakes",
+      "date": "2026-12-22",
+      "source": "https://github.com/Leonxlnx/cinetic",
+      "cover": "docs/media/e08-repos-cover.jpg",
+      "summary": "The five repos from the 22 December quick report, with owner, stars, licence and install line for each. READMEs, skills and the six walk-in build prompts archived in full under repo-archive/.",
+      "tags": [
+        "GitHub",
+        "Skills",
+        "Motion design",
+        "Claude Code",
+        "Repo pack"
+      ]
     }
   ]
 }

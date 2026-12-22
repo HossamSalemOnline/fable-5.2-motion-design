@@ -532,6 +532,13 @@
       "original": "https://pbs.twimg.com/media/HYVOBJ7bwAAIOQO.jpg?name=large",
       "kind": "image",
       "entry": "e07"
+    },
+    {
+      "path": "docs/media/e08-repos-cover.jpg",
+      "original": "https://raw.githubusercontent.com/HossamSalemOnline/fable-5.2-motion-design/main/docs/media/e08-repos-cover.jpg",
+      "bytes": 52147,
+      "kind": "poster",
+      "entry": "e08"
     }
   ],
   "cdn_base": "https://raw.githack.com/HossamSalemOnline/fable-5.2-motion-design/main/",

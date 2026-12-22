@@ -119,3 +119,11 @@ All post text, prompts, PDFs and videos belong to their authors (@anstapnever, @
 | 10 thread replies, including 7 reply images | Apify `apidojo/tweet-scraper` |
 | Video (40 s, 1080×1080 MP4 + poster) and 4 demo example images | Downloaded by GitHub Actions |
 | [Model card](https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0), [demo Space](https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo), model variants | Hugging Face API |
+
+## e08 · Five rising code motion repos (captured 22 Dec 2026)
+| Source | Method |
+|---|---|
+| [Leonxlnx/cinetic](https://github.com/Leonxlnx/cinetic) at `3f7836b`, [Jakubantalik/transitions.dev](https://github.com/Jakubantalik/transitions.dev) at `c9e1950`, [gmidave/ai-motion-studio](https://github.com/gmidave/ai-motion-studio) at `749a2ed`, [Motionsites-AI/walk-in-skill](https://github.com/Motionsites-AI/walk-in-skill) at `cdcd866` | `git clone --depth 1`; README, skills, prompts and docs copied to `repo-archive/` with original paths |
+| [codejunkie99/zerochrome](https://github.com/codejunkie99/zerochrome) | Link and GitHub description only; its licence excludes use by or for Claude |
+| Stars, forks, descriptions, licences | GitHub search API, 22 Dec 2026 about 18:00 UTC |
+| Cover image | Frame at 4:49 of the 22 December quick report video (own work) |
